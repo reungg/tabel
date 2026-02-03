@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>មេរៀន HTML Table - ការបង្កើតតារាងវិជ្ជាជីវៈ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Khmer OS Battambang', 'Khmer OS Content', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .lesson-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .lesson-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent), var(--warning));
+        }
+        
+        .lesson-title {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .lesson-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Navigation */
+        .lesson-nav {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+        }
+        
+        .nav-item a {
+            text-decoration: none;
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .nav-item a:hover {
+            background-color: var(--light);
+            color: var(--secondary);
+        }
+        
+        .nav-item.active a {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Main Content */
+        .lesson-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .lesson-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            align-self: start;
+            position: sticky;
+            top: 100px;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            color: var(--secondary);
+        }
+        
+        .subsection {
+            margin: 25px 0;
+        }
+        
+        .subsection-title {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        /* Code Blocks */
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95rem;
+            position: relative;
+            border-left: 4px solid var(--success);
+        }
+        
+        .code-block::before {
+            content: 'HTML';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: var(--success);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .code-comment {
+            color: #6a9955;
+        }
+        
+        .code-tag {
+            color: #569cd6;
+        }
+        
+        .code-attr {
+            color: #9cdcfe;
+        }
+        
+        .code-value {
+            color: #ce9178;
+        }
+        
+        /* Tables */
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .example-table th {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .example-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .example-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .example-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .example-table caption {
+            caption-side: top;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 15px;
+            color: var(--primary);
+            background-color: #f1f8ff;
+        }
+        
+        /* Notes and Tips */
+        .note {
+            background: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .note-title {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning {
+            background: #fff4e5;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .important {
+            background: #ffeaea;
+            border-left: 4px solid var(--accent);
+        }
+        
+        /* Tags */
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .tag {
+            background: var(--light);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px solid #ddd;
+        }
+        
+        .tag-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Interactive Elements */
+        .interactive-demo {
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px dashed #ddd;
+        }
+        
+        .demo-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        /* Exercises */
+        .exercise {
+            background: linear-gradient(to right, #f0f9ff, #fef7ff);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 30px 0;
+            border: 2px solid var(--secondary);
+            position: relative;
+        }
+        
+        .exercise::before {
+            content: 'លំហាត់';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        /* Sidebar Components */
+        .quick-links {
+            margin-bottom: 30px;
+        }
+        
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .quick-link:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .resource-list {
+            list-style: none;
+        }
+        
+        .resource-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .resource-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Progress */
+        .progress-container {
+            margin: 30px 0;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--success), var(--secondary));
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        /* Footer */
+        .lesson-footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .next-lesson {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+        
+        .next-lesson:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lesson-title {
+                font-size: 2rem;
+            }
+            
+            .lesson-meta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-list {
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .lesson-nav, .sidebar, .demo-controls, .btn {
+                display: none;
+            }
+            
+            .lesson-header {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lesson-container">
+        <!-- Header -->
+        <header class="lesson-header">
+            <h1 class="lesson-title">
+                <i class="fas fa-table"></i> មេរៀន HTML Table
+            </h1>
+            <p style="font-size: 1.2rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+                រៀនពីការបង្កើតតារាងវិជ្ជាជីវៈនៅក្នុង HTML ដោយប្រើស្លាក និងគុណលក្ខណៈទំនើបៗ
+            </p>
+            
+            <div class="lesson-meta">
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>ពេលវេលា៖ ៦០ នាទី</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-signal"></i>
+                    <span>កម្រិត៖ ដំបូង - មធ្យម</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-file-code"></i>
+                    <span>កូដឧទាហរណ៍៖ ១៥+</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Navigation -->
+        <nav class="lesson-nav">
+            <ul class="nav-list">
+                <li class="nav-item active"><a href="#intro"><i class="fas fa-home"></i> សេចក្តីផ្តើម</a></li>
+                <li class="nav-item"><a href="#basics"><i class="fas fa-bolt"></i> មូលដ្ឋាន</a></li>
+                <li class="nav-item"><a href="#structure"><i class="fas fa-sitemap"></i> រចនាសម្ព័ន្ធ</a></li>
+                <li class="nav-item"><a href="#attributes"><i class="fas fa-cogs"></i> គុណលក្ខណៈ</a></li>
+                <li class="nav-item"><a href="#styling"><i class="fas fa-paint-brush"></i> រចនាតារាង</a></li>
+                <li class="nav-item"><a href="#advanced"><i class="fas fa-rocket"></i> កម្រិតខ្ពស់</a></li>
+                <li class="nav-item"><a href="#exercises"><i class="fas fa-dumbbell"></i> លំហាត់</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Main Content -->
+        <div class="lesson-content">
+            <!-- Main Sections -->
+            <div class="main-content">
+                <!-- Introduction -->
+                <section id="intro" class="section">
+                    <h2 class="section-title"><i class="fas fa-home"></i> សេចក្តីផ្តើម</h2>
+                    
+                    <p>តារាង (Table) គឺជាធាតុដ៏សំខាន់នៅក្នុង HTML ដែលអនុញ្ញាតឱ្យយើងបង្ហាញទិន្នន័យជាជួរដេក និងជួរឈរ។ វាជាឧបករណ៍ចាំបាច់សម្រាប់៖</p>
+                    
+                    <ul style="margin: 15px 0 15px 30px;">
+                        <li>ការបង្ហាញទិន្នន័យតារាង (ឧទាហរណ៍៖ ព័ត៌មានសិស្ស)</li>
+                        <li>ការរៀបចំព័ត៌មានឱ្យមានសណ្ដាប់ធ្នាប់</li>
+                        <li>ការបង្កើតប្លង់គេហទំព័រ (layout) តាមបែបបុរាណ</li>
+                        <li>ការបង្ហាញតារាងតម្លៃ កាលវិភាគ ជាដើម</li>
+                    </ul>
+                    
+                    <div class="note">
+                        <div class="note-title"><i class="fas fa-lightbulb"></i> អ្វីដែលអ្នកនឹងរៀន</div>
+                        <p>នៅក្នុងមេរៀននេះ អ្នកនឹងរៀនពីការបង្កើតតារាងសាមញ្ញ រចនាសម្ព័ន្ធតារាង ការប្រើគុណលក្ខណៈពិសេស ការរចនាតារាងជាមួយ CSS និងជំនាញកម្រិតខ្ពស់ផ្សេងៗទៀត។</p>
+                    </div>
+                </section>
+                
+                <!-- Basics -->
+                <section id="basics" class="section">
+                    <h2 class="section-title"><i class="fas fa-bolt"></i> មូលដ្ឋានគ្រឹះតារាង</h2>
+                    
+                    <p>តារាង HTML ត្រូវបានបង្កើតឡើងដោយប្រើស្លាកដូចខាងក្រោម៖</p>
+                    
+                    <div class="tag-container">
+                        <span class="tag tag-primary">&lt;table&gt;</span>
+                        <span class="tag">&lt;tr&gt;</span>
+                        <span class="tag">&lt;td&gt;</span>
+                        <span class="tag">&lt;th&gt;</span>
+                        <span class="tag">&lt;caption&gt;</span>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3 class="subsection-title">តារាងសាមញ្ញបំផុត</h3>
+                        
+                        <div class="code-block">
+<span class="code-tag">&lt;table</span> border=<span class="code-value">"1"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>ឈ្មោះ<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>អាយុ<span class="code-tag">&lt;/th&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>សុខ សំណាង<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>២០<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+<span class="code-tag">&lt;/table&gt;</span>
+                        </div>
+                        
+                        <p>លទ្ធផលនឹងបង្ហាញដូចខាងក្រោម៖</p>
+                        
+                        <table class="example-table" style="max-width: 400px;">
+                            <tr>
+                                <th>ឈ្មោះ</th>
+                                <th>អាយុ</th>
+                            </tr>
+                            <tr>
+                                <td>សុខ សំណាង</td>
+                                <td>២០</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="note">
+                        <div class="note-title"><i class="fas fa-info-circle"></i> ការពន្យល់ស្លាក</div>
+                        <ul>
+                            <li><strong>&lt;table&gt;</strong> - កំណត់តារាងទាំងមូល</li>
+                            <li><strong>&lt;tr&gt;</strong> - កំណត់ជួរដេក (table row)</li>
+                            <li><strong>&lt;td&gt;</strong> - កំណត់ក្រឡាទិន្នន័យ (table data)</li>
+                            <li><strong>&lt;th&gt;</strong> - កំណត់ក្បាលអត្ថបទ (table header)</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Structure -->
+                <section id="structure" class="section">
+                    <h2 class="section-title"><i class="fas fa-sitemap"></i> រចនាសម្ព័ន្ធតារាងពេញលេញ</h2>
+                    
+                    <p>តារាងដែលមានរចនាសម្ព័ន្ធល្អគួរមានផ្នែកដូចខាងក្រោម៖</p>
+                    
+                    <div class="code-block">
+<span class="code-comment">&lt;!-- តារាងដែលមានរចនាសម្ព័ន្ធល្អ --&gt;</span>
+<span class="code-tag">&lt;table&gt;</span>
+  <span class="code-tag">&lt;caption&gt;</span>ចំណងជើងតារាង<span class="code-tag">&lt;/caption&gt;</span>
+  <span class="code-tag">&lt;thead&gt;</span>
+    <span class="code-tag">&lt;tr&gt;</span>
+      <span class="code-tag">&lt;th&gt;</span>ក្បាល ១<span class="code-tag">&lt;/th&gt;</span>
+      <span class="code-tag">&lt;th&gt;</span>ក្បាល ២<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;/thead&gt;</span>
+  <span class="code-tag">&lt;tbody&gt;</span>
+    <span class="code-tag">&lt;tr&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>ទិន្នន័យ ១.១<span class="code-tag">&lt;/td&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>ទិន្នន័យ ១.២<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;/tbody&gt;</span>
+  <span class="code-tag">&lt;tfoot&gt;</span>
+    <span class="code-tag">&lt;tr&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>សរុប៖<span class="code-tag">&lt;/td&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>២<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;/tfoot&gt;</span>
+<span class="code-tag">&lt;/table&gt;</span>
+                    </div>
+                    
+                    <div class="note important">
+                        <div class="note-title"><i class="fas fa-exclamation-triangle"></i> សារៈសំខាន់នៃរចនាសម្ព័ន្ធ</div>
+                        <p>ការប្រើ &lt;thead&gt;, &lt;tbody&gt;, និង &lt;tfoot&gt; ធ្វើឱ្យតារាងរបស់អ្នក៖</p>
+                        <ul>
+                            <li>ងាយស្រួលអានសម្រាប់មនុស្ស</li>
+                            <li>ងាយស្រួលចូលដំណើរការសម្រាប់ screen readers</li>
+                            <li>ងាយស្រួលរចនាជាមួយ CSS</li>
+                            <li>មានរចនាសម្ព័ន្ធល្អសម្រាប់ JavaScript</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Attributes -->
+                <section id="attributes" class="section">
+                    <h2 class="section-title"><i class="fas fa-cogs"></i> គុណលក្ខណៈពិសេស</h2>
+                    
+                    <div class="subsection">
+                        <h3 class="subsection-title">colspan និង rowspan</h3>
+                        
+                        <p>គុណលក្ខណៈទាំងនេះអនុញ្ញាតឱ្យក្រឡាលាតលើច្រើនជួរឈរ ឬជួរដេក៖</p>
+                        
+                        <div class="code-block">
+<span class="code-tag">&lt;table</span> border=<span class="code-value">"1"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;th</span> colspan=<span class="code-value">"2"</span><span class="code-tag">&gt;</span>ឈ្មោះ និងគោត្តនាម<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>អាយុ<span class="code-tag">&lt;/th&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>សុខ<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>សំណាង<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td</span> rowspan=<span class="code-value">"2"</span><span class="code-tag">&gt;</span>២០<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>មាស<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>សុភាព<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+<span class="code-tag">&lt;/table&gt;</span>
+                        </div>
+                        
+                        <div class="interactive-demo">
+                            <h4 style="margin-bottom: 15px;">លទ្ធផល៖</h4>
+                            <table class="example-table" style="max-width: 500px;">
+                                <tr>
+                                    <th colspan="2">ឈ្មោះ និងគោត្តនាម</th>
+                                    <th>អាយុ</th>
+                                </tr>
+                                <tr>
+                                    <td>សុខ</td>
+                                    <td>សំណាង</td>
+                                    <td rowspan="2">២០</td>
+                                </tr>
+                                <tr>
+                                    <td>មាស</td>
+                                    <td>សុភាព</td>
+                                </tr>
+                            </table>
+                            
+                            <div class="demo-controls">
+                                <button class="btn btn-primary" onclick="addRowspanDemo()">
+                                    <i class="fas fa-plus"></i> បន្ថែម rowspan
+                                </button>
+                                <button class="btn btn-primary" onclick="addColspanDemo()">
+                                    <i class="fas fa-expand"></i> បន្ថែម colspan
+                                </button>
+                                <button class="btn" onclick="resetDemo()">
+                                    <i class="fas fa-redo"></i> ស្តារឡើងវិញ
+                                </button>
+                            </div>
+                            
+                            <div id="demo-table"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3 class="subsection-title">គុណលក្ខណៈទាំងអស់</h3>
+                        
+                        <table class="example-table">
+                            <thead>
+                                <tr>
+                                    <th>គុណលក្ខណៈ</th>
+                                    <th>ការពន្យល់</th>
+                                    <th>ឧទាហរណ៍</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>border</strong></td>
+                                    <td>កំណត់កម្រាស់បន្ទាត់ក្រឡា</td>
+                                    <td>border="1"</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>cellpadding</strong></td>
+                                    <td>ចន្លោះខាងក្នុងក្រឡា</td>
+                                    <td>cellpadding="5"</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>cellspacing</strong></td>
+                                    <td>ចន្លោះរវាងក្រឡា</td>
+                                    <td>cellspacing="0"</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>width</strong></td>
+                                    <td>ទទឹងតារាង</td>
+                                    <td>width="100%"</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>colspan</strong></td>
+                                    <td>លាតលើច្រើនជួរឈរ</td>
+                                    <td>colspan="2"</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>rowspan</strong></td>
+                                    <td>លាតលើច្រើនជួរដេក</td>
+                                    <td>rowspan="3"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note warning">
+                            <div class="note-title"><i class="fas fa-exclamation-triangle"></i> ចំណាំសំខាន់</div>
+                            <p>នៅក្នុង HTML5 គុណលក្ខណៈដូចជា <strong>border</strong>, <strong>cellpadding</strong>, និង <strong>cellspacing</strong> ត្រូវបានណែនាំឱ្យប្រើ CSS ជំនួសវិញ។ យើងគួរប្រើ <code>style="border: 1px solid #000;"</code> ជំនួសអោយ <code>border="1"</code>។</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Styling with CSS -->
+                <section id="styling" class="section">
+                    <h2 class="section-title"><i class="fas fa-paint-brush"></i> ការរចនាតារាងជាមួយ CSS</h2>
+                    
+                    <p>CSS អនុញ្ញាតឱ្យយើងរចនាតារាងឱ្យមានរូបរាងទាន់សម័យ និងទាក់ទាញ៖</p>
+                    
+                    <div class="code-block">
+<span class="code-comment">&lt;!-- CSS សម្រាប់រចនាតារាង --&gt;</span>
+<span class="code-tag">&lt;style&gt;</span>
+<span class="code-attr">table</span> {
+  <span class="code-attr">width</span>: <span class="code-value">100%</span>;
+  <span class="code-attr">border-collapse</span>: <span class="code-value">collapse</span>;
+  <span class="code-attr">margin</span>: <span class="code-value">20px 0</span>;
+  <span class="code-attr">font-family</span>: <span class="code-value">Arial, sans-serif</span>;
+}
+
+<span class="code-attr">th</span>, <span class="code-attr">td</span> {
+  <span class="code-attr">border</span>: <span class="code-value">1px solid #ddd</span>;
+  <span class="code-attr">padding</span>: <span class="code-value">12px 15px</span>;
+  <span class="code-attr">text-align</span>: <span class="code-value">left</span>;
+}
+
+<span class="code-attr">th</span> {
+  <span class="code-attr">background-color</span>: <span class="code-value">#4CAF50</span>;
+  <span class="code-attr">color</span>: <span class="code-value">white</span>;
+  <span class="code-attr">font-weight</span>: <span class="code-value">bold</span>;
+}
+
+<span class="code-attr">tr:nth-child(even)</span> {
+  <span class="code-attr">background-color</span>: <span class="code-value">#f2f2f2</span>;
+}
+
+<span class="code-attr">tr:hover</span> {
+  <span class="code-attr">background-color</span>: <span class="code-value">#e8f4fd</span>;
+}
+<span class="code-tag">&lt;/style&gt;</span>
+                    </div>
+                    
+                    <div class="interactive-demo">
+                        <h4>តារាងដែលបានរចនាដោយ CSS</h4>
+                        
+                        <table class="example-table" id="styled-table">
+                            <caption>តារាងឧទាហរណ៍ដែលបានរចនា</caption>
+                            <thead>
+                                <tr>
+                                    <th>ល.រ</th>
+                                    <th>ឈ្មោះផលិតផល</th>
+                                    <th>ប្រភេទ</th>
+                                    <th>តម្លៃ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>១</td>
+                                    <td>ទូរស័ព្ទដៃ</td>
+                                    <td>អេឡិចត្រូនិក</td>
+                                    <td>$៣០០</td>
+                                </tr>
+                                <tr>
+                                    <td>២</td>
+                                    <td>លាបសម្អាត</td>
+                                    <td>សំអាត</td>
+                                    <td>$១៥</td>
+                                </tr>
+                                <tr>
+                                    <td>៣</td>
+                                    <td>សៀវភៅ</td>
+                                    <td>អប់រំ</td>
+                                    <td>$២៥</td>
+                                </tr>
+                                <tr>
+                                    <td>៤</td>
+                                    <td>កាបូប</td>
+                                    <td>អាវុធ</td>
+                                    <td>$៥០</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="demo-controls">
+                            <button class="btn btn-primary" onclick="changeTableStyle('modern')">
+                                <i class="fas fa-star"></i> រចនាទំនើប
+                            </button>
+                            <button class="btn btn-primary" onclick="changeTableStyle('minimal')">
+                                <i class="fas fa-minus"></i> រចនាសាមញ្ញ
+                            </button>
+                            <button class="btn btn-primary" onclick="changeTableStyle('colorful')">
+                                <i class="fas fa-palette"></i> ពណ៌ស្រស់
+                            </button>
+                            <button class="btn" onclick="resetTableStyle()">
+                                <i class="fas fa-redo"></i> ស្តារ
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Advanced Topics -->
+                <section id="advanced" class="section">
+                    <h2 class="section-title"><i class="fas fa-rocket"></i> បច្ចេកទេសកម្រិតខ្ពស់</h2>
+                    
+                    <div class="subsection">
+                        <h3 class="subsection-title">តារាងដែលទាក់ទង (Responsive Table)</h3>
+                        
+                        <p>នៅពេលប្រើតារាងនៅលើឧបករណ៍តូច (ទូរស័ព្ទដៃ) យើងត្រូវធានាថាតារាងមានលក្ខណៈទាក់ទង៖</p>
+                        
+                        <div class="code-block">
+<span class="code-comment">&lt;!-- CSS សម្រាប់តារាងទាក់ទង --&gt;</span>
+<span class="code-tag">&lt;style&gt;</span>
+<span class="code-comment">/* ដាក់ក្នុង container ដែលអាចរំកិលបញ្ឈរ */</span>
+<span class="code-attr">.table-container</span> {
+  <span class="code-attr">overflow-x</span>: <span class="code-value">auto</span>;
+  <span class="code-attr">max-width</span>: <span class="code-value">100%</span>;
+}
+
+<span class="code-attr">@media (max-width: 600px)</span> {
+  <span class="code-attr">table</span> {
+    <span class="code-attr">font-size</span>: <span class="code-value">14px</span>;
+  }
+  
+  <span class="code-attr">th</span>, <span class="code-attr">td</span> {
+    <span class="code-attr">padding</span>: <span class="code-value">8px 10px</span>;
+  }
+}
+<span class="code-tag">&lt;/style&gt;</span>
+
+<span class="code-comment">&lt;!-- HTML --&gt;</span>
+<span class="code-tag">&lt;div</span> class=<span class="code-value">"table-container"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;table&gt;</span>
+    <span class="code-comment">&lt;!-- មាតិកាតារាង --&gt;</span>
+  <span class="code-tag">&lt;/table&gt;</span>
+<span class="code-tag">&lt;/div&gt;</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3 class="subsection-title">ការប្រើ scope attribute</h3>
+                        
+                        <p>គុណលក្ខណៈ <code>scope</code> ជួយ screen readers ឱ្យយល់ពីរចនាសម្ព័ន្ធតារាង៖</p>
+                        
+                        <div class="code-block">
+<span class="code-tag">&lt;table&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;th</span> scope=<span class="code-value">"col"</span><span class="code-tag">&gt;</span>ឈ្មោះ<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th</span> scope=<span class="code-value">"col"</span><span class="code-tag">&gt;</span>ខែ<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th</span> scope=<span class="code-value">"col"</span><span class="code-tag">&gt;</span>ចំណូល<span class="code-tag">&lt;/th&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;th</span> scope=<span class="code-value">"row"</span><span class="code-tag">&gt;</span>សួនច្បារ<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>មករា<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>$១,០០០<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+<span class="code-tag">&lt;/table&gt;</span>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Exercises -->
+                <section id="exercises" class="section">
+                    <h2 class="section-title"><i class="fas fa-dumbbell"></i> លំហាត់អនុវត្ត</h2>
+                    
+                    <div class="exercise">
+                        <h3>លំហាត់ទី ១៖ តារាងសិស្ស</h3>
+                        <p><strong>ចំណោទ៖</strong> បង្កើតតារាងសិស្សដែលមានព័ត៌មានដូចខាងក្រោម៖</p>
+                        
+                        <ul style="margin: 15px 0 15px 30px;">
+                            <li>ឈ្មោះសិស្ស (៣ នាក់យ៉ាងហោច)</li>
+                            <li>ភេទ</li>
+                            <li>ពិន្ទុគណិតវិទ្យា</li>
+                            <li>ពិន្ទុភាសាខ្មែរ</li>
+                            <li>ពិន្ទុមធ្យម</li>
+                        </ul>
+                        
+                        <div class="demo-controls">
+                            <button class="btn btn-success" onclick="showExerciseSolution(1)">
+                                <i class="fas fa-eye"></i> មើលចម្លើយ
+                            </button>
+                            <button class="btn btn-primary" onclick="hideExerciseSolution(1)">
+                                <i class="fas fa-eye-slash"></i> លាក់ចម្លើយ
+                            </button>
+                        </div>
+                        
+                        <div id="solution1" style="display: none; margin-top: 20px;">
+                            <div class="code-block">
+<span class="code-tag">&lt;table</span> border=<span class="code-value">"1"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;caption&gt;</span>បញ្ជីសិស្សថ្នាក់ ១២ ក<span class="code-tag">&lt;/caption&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>ល.រ<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>ឈ្មោះសិស្ស<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>ភេទ<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>គណិតវិទ្យា<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>ភាសាខ្មែរ<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>មធ្យម<span class="code-tag">&lt;/th&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>១<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>សុខ សំណាង<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>ប្រុស<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៨៥<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៩០<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៨៧.៥<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>២<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>មាស សុភាព<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>ស្រី<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៩២<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៨៨<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៩០<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៣<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>វិច្ឆិកា ស្រីនាង<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>ស្រី<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៧៨<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៨៥<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>៨១.៥<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+<span class="code-tag">&lt;/table&gt;</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <h3>លំហាត់ទី ២៖ តារាងដោយប្រើ colspan និង rowspan</h3>
+                        <p><strong>ចំណោទ៖</strong> បង្កើតតារាងកាលវិភាគរៀនដែលមានលក្ខណៈដូចខាងក្រោម៖</p>
+                        
+                        <ul style="margin: 15px 0 15px 30px;">
+                            <li>ម៉ោងរៀនលាតលើ ២ ជួរដេក (rowspan="2")</li>
+                            <li>ថ្ងៃច័ន្ទ អង្គារ ពុធ លាតលើ ៣ ថ្ងៃ (colspan="3")</li>
+                            <li>មានថ្ងៃសុក្រ សៅរ៍ ដាច់ដោយឡែក</li>
+                        </ul>
+                        
+                        <div class="progress-container">
+                            <p>វឌ្ឍនភាពរៀន៖</p>
+                            <div class="progress-bar">
+                                <div class="progress" id="lesson-progress"></div>
+                            </div>
+                            <p style="text-align: center; margin-top: 10px;" id="progress-text">០% បញ្ចប់</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="quick-links">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">
+                        <i class="fas fa-link"></i> តំណភ្ជាប់រហ័ស
+                    </h3>
+                    
+                    <a href="#intro" class="quick-link">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>សេចក្តីផ្តើម</span>
+                    </a>
+                    
+                    <a href="#basics" class="quick-link">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>មូលដ្ឋានគ្រឹះ</span>
+                    </a>
+                    
+                    <a href="#structure" class="quick-link">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>រចនាសម្ព័ន្ធ</span>
+                    </a>
+                    
+                    <a href="#exercises" class="quick-link">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>លំហាត់អនុវត្ត</span>
+                    </a>
+                </div>
+                
+                <div style="margin: 30px 0;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">
+                        <i class="fas fa-download"></i> ធនធានទាញយក
+                    </h3>
+                    
+                    <ul class="resource-list">
+                        <li>
+                            <i class="fas fa-file-pdf" style="color: var(--accent);"></i>
+                            <span>ក្រដាស់ពន្យល់តារាង HTML</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-file-code" style="color: var(--secondary);"></i>
+                            <span>កូដឧទាហរណ៍ទាំងអស់</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-images" style="color: var(--success);"></i>
+                            <span>រូបភាពណែនាំ</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-video" style="color: var(--warning);"></i>
+                            <span>វីដេអូមេរៀន</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="note">
+                    <div class="note-title"><i class="fas fa-tips"></i> គន្លឹះសំខាន់ៗ</div>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>តែងតែប្រើ &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;</li>
+                        <li>ប្រើ CSS ជំនួសអត្ថន័យ HTML សម្រាប់រចនា</li>
+                        <li>ធ្វើតារាងឱ្យទាក់ទងនឹងឧបករណ៍តូច</li>
+                        <li>សាកល្បងកូដរបស់អ្នកនៅក្នុង browser</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="completeLesson()">
+                        <i class="fas fa-check-circle"></i> សម្គាល់ថាបានរៀនរួច
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="lesson-footer">
+            <h3 style="margin-bottom: 20px;">អបអរសាទរ! អ្នកបានបញ្ចប់មេរៀននេះ</h3>
+            <p>អ្នកបានរៀនពីការបង្កើតតារាង HTML ពីមូលដ្ឋានគ្រឹះរហូតដល់កម្រិតខ្ពស់។</p>
+            
+            <div style="margin: 30px 0;">
+                <a href="#" class="next-lesson">
+                    <i class="fas fa-arrow-right"></i> មេរៀនបន្ទាប់៖ ទម្រង់ (Forms) ក្នុង HTML
+                </a>
+            </div>
+            
+            <p style="opacity: 0.8; font-size: 0.9rem;">
+                មេរៀននេះត្រូវបានរៀបចំដោយ លោកគ្រូ​ អ៊ឹម ចំរើន &copy; 2026
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // Update progress as user scrolls
+        const sections = document.querySelectorAll('.section');
+        const progressBar = document.getElementById('lesson-progress');
+        const progressText = document.getElementById('progress-text');
+        
+        function updateProgress() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const windowHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            
+            const totalScroll = docHeight - windowHeight;
+            const progress = Math.min(100, Math.round((scrollTop / totalScroll) * 100));
+            
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${progress}% បញ្ចប់`;
+        }
+        
+        // Update active nav on scroll
+        function updateActiveNav() {
+            const scrollPosition = window.scrollY + 100;
+            
+            document.querySelectorAll('.section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    const correspondingNav = document.querySelector(`.nav-item a[href="#${sectionId}"]`);
+                    if (correspondingNav) {
+                        correspondingNav.parentElement.classList.add('active');
+                    }
+                }
+            });
+        }
+        
+        // Interactive demo functions
+        let demoRowspanCount = 0;
+        let demoColspanCount = 0;
+        
+        function addRowspanDemo() {
+            const demoTable = document.getElementById('demo-table');
+            
+            if (demoRowspanCount < 2) {
+                demoRowspanCount++;
+                
+                const newRow = document.createElement('table');
+                newRow.className = 'example-table';
+                newRow.style.marginTop = '15px';
+                newRow.style.maxWidth = '500px';
+                newRow.innerHTML = `
+                    <tr>
+                        <th>ល.រ</th>
+                        <th>ឈ្មោះ</th>
+                        <th>ព័ត៌មាន</th>
+                    </tr>
+                    <tr>
+                        <td>១</td>
+                        <td>សិស្ស ក</td>
+                        <td rowspan="2">ព័ត៌មានរួម</td>
+                    </tr>
+                    <tr>
+                        <td>២</td>
+                        <td>សិស្ស ខ</td>
+                    </tr>
+                `;
+                
+                demoTable.appendChild(newRow);
+            }
+        }
+        
+        function addColspanDemo() {
+            const demoTable = document.getElementById('demo-table');
+            
+            if (demoColspanCount < 2) {
+                demoColspanCount++;
+                
+                const newRow = document.createElement('table');
+                newRow.className = 'example-table';
+                newRow.style.marginTop = '15px';
+                newRow.style.maxWidth = '500px';
+                newRow.innerHTML = `
+                    <tr>
+                        <th colspan="3">ព័ត៌មានសិស្ស</th>
+                    </tr>
+                    <tr>
+                        <td>ឈ្មោះ</td>
+                        <td>អាយុ</td>
+                        <td>ថ្នាក់</td>
+                    </tr>
+                    <tr>
+                        <td>សុខ សំណាង</td>
+                        <td>២០</td>
+                        <td>១២ ក</td>
+                    </tr>
+                `;
+                
+                demoTable.appendChild(newRow);
+            }
+        }
+        
+        function resetDemo() {
+            const demoTable = document.getElementById('demo-table');
+            demoTable.innerHTML = '';
+            demoRowspanCount = 0;
+            demoColspanCount = 0;
+        }
+        
+        // Table styling functions
+        function changeTableStyle(style) {
+            const table = document.getElementById('styled-table');
+            const thElements = table.querySelectorAll('th');
+            const trElements = table.querySelectorAll('tr');
+            
+            // Reset first
+            table.style.borderRadius = '';
+            thElements.forEach(th => {
+                th.style.background = '';
+                th.style.color = '';
+                th.style.borderRadius = '';
+            });
+            
+            trElements.forEach(tr => {
+                tr.style.borderBottom = '';
+            });
+            
+            // Apply new style
+            if (style === 'modern') {
+                table.style.borderRadius = '10px';
+                thElements.forEach(th => {
+                    th.style.background = 'linear-gradient(to right, #8e44ad, #9b59b6)';
+                    th.style.borderRadius = '8px 8px 0 0';
+                });
+                trElements.forEach((tr, index) => {
+                    if (index > 0) {
+                        tr.style.borderBottom = '2px solid #f0f0f0';
+                    }
+                });
+            } else if (style === 'minimal') {
+                thElements.forEach(th => {
+                    th.style.background = '#f8f9fa';
+                    th.style.color = '#333';
+                    th.style.borderBottom = '2px solid #ddd';
+                });
+            } else if (style === 'colorful') {
+                thElements.forEach((th, index) => {
+                    const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12'];
+                    th.style.background = colors[index % colors.length];
+                });
+            }
+        }
+        
+        function resetTableStyle() {
+            const table = document.getElementById('styled-table');
+            const thElements = table.querySelectorAll('th');
+            
+            table.style.borderRadius = '';
+            thElements.forEach(th => {
+                th.style.background = '';
+                th.style.color = '';
+                th.style.borderRadius = '';
+                th.style.borderBottom = '';
+            });
+        }
+        
+        // Exercise solution functions
+        function showExerciseSolution(num) {
+            const solution = document.getElementById(`solution${num}`);
+            solution.style.display = 'block';
+        }
+        
+        function hideExerciseSolution(num) {
+            const solution = document.getElementById(`solution${num}`);
+            solution.style.display = 'none';
+        }
+        
+        // Complete lesson
+        function completeLesson() {
+            progressBar.style.width = '100%';
+            progressText.textContent = '100% បញ្ចប់';
+            
+            alert('អបអរសាទរ! អ្នកបានបញ្ចប់មេរៀននេះហើយ។ សូមបន្តទៅមេរៀនបន្ទាប់។');
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize
+        window.addEventListener('scroll', () => {
+            updateProgress();
+            updateActiveNav();
+        });
+        
+        window.addEventListener('load', () => {
+            updateProgress();
+            updateActiveNav();
+        });
+    </script>
+</body>
+</html>
